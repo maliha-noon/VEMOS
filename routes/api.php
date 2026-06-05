@@ -22,3 +22,9 @@ Route::get('/admin/customers', [AdminController::class, 'getAllCustomers']);
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Profile & Password Management
+Route::get('/profile', [AuthController::class, 'getProfile']);
+Route::post('/profile/update', [AuthController::class, 'updateProfile']);
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);

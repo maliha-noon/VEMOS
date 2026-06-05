@@ -25,3 +25,7 @@ Route::get('/dashboard', function () {
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 });
+
+Route::get('/forgot-password', function () {
+    return view('auth.forgot-password');
+});

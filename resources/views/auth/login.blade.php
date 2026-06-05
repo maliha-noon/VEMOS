@@ -4,157 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Vemos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --surface: #121212;
-            --card: #18181b;
-            --accent: #4169E1;
-            --accent-hover: #3154c1;
-            --text: #ffffff;
-            --text-muted: #9ca3af;
-            --border: #27272a;
-            --glass: rgba(24, 24, 27, 0.8);
+            --bg: #050508;
+            --card: #13131e;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.15);
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --text: #f1f1f6;
+            --text-muted: #6b6b80;
+            --border: #1e1e30;
+            --gradient: linear-gradient(135deg, #6366f1, #a78bfa, #818cf8);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: radial-gradient(circle at center, #1a1a2e 0%, var(--bg) 70%);
+            background-color: var(--bg); color: var(--text); min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.06) 0%, var(--bg) 50%),
+                        radial-gradient(circle at 70% 60%, rgba(167,139,250,0.04) 0%, var(--bg) 50%);
         }
 
         .login-container {
-            width: 100%;
-            max-width: 450px;
-            padding: 3rem;
-            background: var(--card);
-            border-radius: 24px;
-            border: 1px solid var(--border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
+            width: 100%; max-width: 440px; padding: 3rem; background: var(--card);
+            border-radius: 28px; border: 1px solid var(--border);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5); backdrop-filter: blur(10px);
             animation: slideUp 0.6s ease-out;
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--accent);
-            text-align: center;
-            margin-bottom: 2rem;
-            text-decoration: none;
-            display: block;
+            font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; text-align: center;
+            margin-bottom: 2rem; text-decoration: none; display: flex; align-items: center;
+            justify-content: center; gap: 10px;
+            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
+        h2 { font-size: 1.8rem; margin-bottom: 0.3rem; text-align: center; font-weight: 800; }
+        p.subtitle { color: var(--text-muted); text-align: center; margin-bottom: 2.5rem; font-size: 0.9rem; }
 
-        p.subtitle {
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
-        }
+        .form-group { margin-bottom: 1.3rem; }
 
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
+        label { display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
 
         input {
-            width: 100%;
-            padding: 1rem;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
-            transition: 0.3s;
-            outline: none;
+            width: 100%; padding: 0.9rem 1.1rem; background: var(--bg); border: 1px solid var(--border);
+            border-radius: 14px; color: white; font-size: 0.95rem; transition: 0.3s; outline: none;
+            font-family: 'Outfit', sans-serif;
         }
-
-        input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(65, 105, 225, 0.2);
-        }
+        input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        input::placeholder { color: #3a3a50; }
 
         .btn-primary {
-            width: 100%;
-            padding: 1rem;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 1rem;
+            width: 100%; padding: 1rem; border: none; border-radius: 14px;
+            font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; margin-top: 0.5rem;
+            background: var(--gradient); color: white;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
 
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(65, 105, 225, 0.3);
-        }
+        .footer-text { margin-top: 1.8rem; text-align: center; font-size: 0.88rem; color: var(--text-muted); }
+        .footer-text a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .footer-text a:hover { text-decoration: underline; }
 
-        .footer-text {
-            margin-top: 2rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-muted);
+        .forgot-link {
+            display: block; text-align: right; margin-top: -0.5rem; margin-bottom: 1rem;
+            font-size: 0.82rem; color: var(--accent); text-decoration: none; font-weight: 500;
         }
-
-        .footer-text a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
+        .forgot-link:hover { text-decoration: underline; }
 
         .error-message {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            padding: 0.8rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            font-size: 0.85rem;
-            display: none;
-            border: 1px solid rgba(239, 68, 68, 0.2);
+            background: rgba(248, 113, 113, 0.1); color: #f87171; padding: 0.7rem 1rem;
+            border-radius: 12px; margin-bottom: 1.2rem; font-size: 0.82rem; display: none;
+            border: 1px solid rgba(248,113,113,0.2);
         }
+
+        .divider {
+            display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     </style>
 </head>
 <body>
     <div class="login-container">
-        <a href="/" class="logo">VEMOS</a>
+        <a href="/" class="logo"><i class="fas fa-crown"></i> VEMOS</a>
         <h2>Welcome Back</h2>
-        <p class="subtitle">Enter your credentials to access your account</p>
-        
+        <p class="subtitle">Sign in to access your premium fleet</p>
+
         <div id="error-box" class="error-message"></div>
 
         <form id="login-form">
@@ -166,8 +110,11 @@
                 <label>Password</label>
                 <input type="password" id="password" required placeholder="••••••••">
             </div>
-            <button type="submit" class="btn-primary">Sign In</button>
+            <a href="/forgot-password" class="forgot-link">Forgot your password?</a>
+            <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</button>
         </form>
+
+        <div class="divider">or</div>
 
         <p class="footer-text">
             Don't have an account? <a href="/register">Create one</a>
